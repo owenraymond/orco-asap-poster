@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ORCO-ASAP Objective Residue Type Classification For Improved Automated ssNMR Backbone Assignment</title>
+  <meta name="description" content="ORCO-ASAP: Objective Residue Type Classification for improved automated solid-state NMR backbone assignment. Continuous probabilistic scoring improves optimization landscape traversal.">
+</head>
+
+<body style="font-family: Arial, sans-serif; max-width: 900px; margin: 40px auto; line-height: 1.6; padding: 0 20px;">
+
+<h1>ORCO-ASAP Objective Residue Type Classification For Improved Automated ssNMR Backbone Assignment</h1>
+
+<p><strong>Owen Raymond, Bo Chen</strong><br>
+Department of Physics, University of Central Florida</p>
+
+<p>
+<a href="ORCO_ASAP_Poster.pdf">Download Poster (PDF)</a>
+</p>
+
+<h2>Background</h2>
+<p>
+Solid-state NMR backbone assignment remains challenging because residue identity and local secondary structure must be inferred from incomplete, heterogeneous chemical shift data. Missing peaks, spectral overlap, and sequence-level combinatorics make the search space highly rugged, especially in larger proteins. Reliable residue type classification can reduce ambiguity and constrain the backbone walk.
+</p>
+
+<h2>Methods</h2>
+
+<p><strong>ORCO – Objective Residue Classification Oracle</strong></p>
+<p>
+ORCO is a residue type classifier that ranks amino acid hypotheses using residue chemical shift means and standard deviations in a Mahalanobis-like likelihood framework. ORCO naturally handles missing atoms and residues with different numbers of observed carbons, allowing flexible input from Cα alone to larger carbon sets.
+</p>
+
+<p><strong>ASAP – Automated Sequential Assignment Program</strong></p>
+<p>
+ASAP performs sequential backbone walking using NCOCX and typed NCACX peak lists. In legacy ASAP, agreement between experiments is treated with a strict linewidth-based cutoff inherited from the MC_ASSIGN framework, producing a discontinuous objective. We replace this binary term with a Gaussian nitrogen alignment score, creating a continuous compatibility landscape.
+</p>
+
+<h2>Results</h2>
+<ul>
+  <li>ORCO outperformed PLUQ on Cα/Cβ residue typing  
+  (62% Top-1 vs 60%, 85% Top-3 vs 75%)</li>
+  <li>Gaussian scoring improved ASAP convergence  
+  (smoother and faster than the binary threshold)</li>
+  <li>Secondary-structure prediction was slightly lower  
+  (ASAP does not use secondary structure directly)</li>
+</ul>
+
+<h2>Conclusion</h2>
+<p>
+Replacing hard heuristic cutoffs with continuous probabilistic scoring improves traversal of the ssNMR assignment landscape. ORCO provides flexible and accurate residue typing, while Gaussian ASAP smooths the optimization landscape and supports faster convergence. Together, these results show that continuous statistical methods can improve the automation and scalability of backbone assignment.
+</p>
+
+<h2>References</h2>
+<p>
+[1] Chen B. ASAP: An automatic sequential assignment program for congested multidimensional solid state NMR spectra. J Magn Reson. 2024.<br>
+[2] Tycko R, Hu KN. Monte Carlo/simulated annealing algorithm for sequential resonance assignment. J Magn Reson. 2010.<br>
+[3] Fritzsching KJ et al. Chemical shift databases for protein solid-state NMR. J Biomol NMR. 2013.<br>
+[4] RefDB statistics, Wishart Lab.
+</p>
+
+</body>
+</html>
